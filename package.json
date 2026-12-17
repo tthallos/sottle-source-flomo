@@ -1,0 +1,19 @@
+{
+  "name": "sottle-source-flomo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Community flomo (浮墨笔记) source plugin for Sottle — sync memos, tags, and image attachments via Web API or offline HTML/ZIP exports.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/index.ts --target=node --format=esm --outfile dist/index.mjs",
+    "dev": "bun build src/index.ts --target=node --format=esm --watch --outfile dist/index.mjs",
+    "test": "bun test",
+    "package": "bun run typecheck && bun run build && rm -rf release && mkdir -p release && cp manifest.json release/ && cp -R dist release/ && COPYFILE_DISABLE=1 tar -czf sottle-source-flomo-0.1.0.tar.gz -C release . && rm -rf release"
+  },
+  "devDependencies": {
+    "@sottle/plugin-sdk": "^0.1.0",
+    "@types/bun": "latest",
+    "typescript": "^5.8.0"
+  }
+}

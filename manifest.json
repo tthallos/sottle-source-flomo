@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "tthallos.flomo",
+  "sourceType": "flomo",
+  "name": "flomo",
+  "shortBadge": "FL",
+  "version": "0.1.0",
+  "description": "Sync flomo (浮墨笔记) memos, tags, and attachments via Web API incremental sync or offline HTML/ZIP exports.",
+  "author": "tthallos",
+  "homepage": "https://github.com/tthallos/sottle-source-flomo",
+  "icon": {
+    "sfSymbol": "bubble.left.and.text.bubble.right"
+  },
+  "runtime": {
+    "entry": "dist/index.mjs",
+    "minNodeVersion": "20"
+  },
+  "capabilities": {
+    "discoverable": true,
+    "pairable": true,
+    "contentFormat": "markdown",
+    "curationLens": "note",
+    "supportsIncremental": true,
+    "supportsResolve": false,
+    "supportsDelete": true
+  },
+  "permissions": {
+    "filesystem": ["read"],
+    "network": ["flomoapp.com", "v.flomoapp.com"]
+  },
+  "configSchema": [
+    {
+      "key": "syncMode",
+      "label": "Sync Mode",
+      "type": "select",
+      "required": true,
+      "default": "api",
+      "options": [
+        { "value": "api", "label": "Web API (Incremental)" },
+        { "value": "export", "label": "Export HTML / ZIP (Offline)" }
+      ],
+      "help": "Web API syncs incrementally via your flomo session token; Offline mode imports flomo's official HTML or ZIP export without a token."
+    },
+    {
+      "key": "accessToken",
+      "label": "flomo Access Token",
+      "type": "secret",
+      "required": false,
+      "placeholder": "123456|xxxx... or paste localStorage.getItem('me') JSON",
+      "help": "Required for Web API mode. Open https://v.flomoapp.com → DevTools (F12) → Application → Local Storage → me → copy access_token (or paste the whole JSON)."
+    },
+    {
+      "key": "exportPath",
+      "label": "Export File Path (.html / .zip)",
+      "type": "file",
+      "required": false,
+      "placeholder": "Choose flomo export .zip or index.html…",
+      "help": "Required for Offline Export mode. Export from https://v.flomoapp.com → Settings → Account → Export all data, then pick the .zip or index.html file."
+    },
+    {
+      "key": "tagFilter",
+      "label": "Filter Tags",
+      "type": "string",
+      "required": false,
+      "placeholder": "Optional comma-separated tags, e.g. reading, AI/notes",
+      "help": "Only import memos matching at least one tag prefix (leave blank to sync all memos)."
+    },
+    {
+      "key": "maxMemos",
+      "label": "Max Memos Per Sync",
+      "type": "string",
+      "default": "2000",
+      "help": "Safety cap per sync run (50–20000). Increase for very large archives."
+    }
+  ]
+}
